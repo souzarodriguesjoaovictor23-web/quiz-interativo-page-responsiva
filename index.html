@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Conhecimentos</title>
+    
+    <link rel="stylesheet" href="estilo.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    
+    <header>
+        <h1>Quiz Interativo</h1>
+    </header>
+
+    <main class="container">
+        <section id="start-screen" class="screen active">
+            <h2>Bem-vindo(a) ao Quiz!</h2>
+            <p>Este teste irá avaliar seus conhecimentos. Digite seu nome para começar:</p>
+            <input type="text" id="username" placeholder="Seu Nome Completo" required>
+            <button id="start-btn" disabled>Iniciar Quiz</button>
+        </section>
+
+        <section id="quiz-screen" class="screen hidden">
+            <p id="question-counter">Questão 1 de 15</p>
+            <div id="question-area">
+                <h3 id="question-text"></h3>
+                <div id="options-container" class="options-grid">
+                    </div>
+            </div>
+            <button id="next-btn" disabled>Próxima Questão</button>
+        </section>
+
+        <section id="result-screen" class="screen hidden">
+            <h2>Resultado do Quiz</h2>
+            <div id="user-result-info">
+                <p>Nome: <strong id="result-username"></strong></p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h4>Acertos</h4>
+                    <span id="correct-answers" class="correct-color">0</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Erros</h4>
+                    <span id="incorrect-answers" class="error-color">0</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Aproveitamento</h4>
+                    <span id="percentage">0%</span>
+                </div>
+            </div>
+            
+            <div id="performance-message-area">
+                <p>Desempenho: <strong id="performance-message"></strong></p>
+            </div>
+
+            <div class="chart-container">
+                <h3>Gráfico de Desempenho</h3>
+                <canvas id="performanceChart"></canvas>
+            </div>
+            
+            <button id="restart-btn">Refazer Quiz</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
